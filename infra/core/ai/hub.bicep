@@ -1,37 +1,37 @@
-@description('The AI Studio Hub Resource name')
+@description('The Azure AI Foundry Hub Resource name')
 param name string
-@description('The display name of the AI Studio Hub Resource')
+@description('The display name of the Azure AI Foundry Hub Resource')
 param displayName string = name
-@description('The storage account ID to use for the AI Studio Hub Resource')
+@description('The storage account ID to use for the Azure AI Foundry Hub Resource')
 param storageAccountId string
-@description('The key vault ID to use for the AI Studio Hub Resource')
+@description('The key vault ID to use for the Azure AI Foundry Hub Resource')
 param keyVaultId string
-@description('The application insights ID to use for the AI Studio Hub Resource')
+@description('The application insights ID to use for the Azure AI Foundry Hub Resource')
 param applicationInsightsId string = ''
-@description('The container registry ID to use for the AI Studio Hub Resource')
+@description('The container registry ID to use for the Azure AI Foundry Hub Resource')
 param containerRegistryId string = ''
-@description('The OpenAI Cognitive Services account name to use for the AI Studio Hub Resource')
+@description('The OpenAI Cognitive Services account name to use for the Azure AI Foundry Hub Resource')
 param openAiName string
-@description('The OpenAI Cognitive Services account connection name to use for the AI Studio Hub Resource')
+@description('The OpenAI Cognitive Services account connection name to use for the Azure AI Foundry Hub Resource')
 param openAiConnectionName string
-@description('The Azure Cognitive Search service name to use for the AI Studio Hub Resource')
+@description('The Azure Cognitive Search service name to use for the Azure AI Foundry Hub Resource')
 param aiSearchName string = ''
-@description('The Azure Cognitive Search service connection name to use for the AI Studio Hub Resource')
+@description('The Azure Cognitive Search service connection name to use for the Azure AI Foundry Hub Resource')
 param aiSearchConnectionName string
 
-@description('The SKU name to use for the AI Studio Hub Resource')
+@description('The SKU name to use for the Azure AI Foundry Hub Resource')
 param skuName string = 'Basic'
-@description('The SKU tier to use for the AI Studio Hub Resource')
+@description('The SKU tier to use for the Azure AI Foundry Hub Resource')
 @allowed(['Basic', 'Free', 'Premium', 'Standard'])
 param skuTier string = 'Basic'
-@description('The public network access setting to use for the AI Studio Hub Resource')
+@description('The public network access setting to use for the Azure AI Foundry Hub Resource')
 @allowed(['Enabled','Disabled'])
 param publicNetworkAccess string = 'Enabled'
 
 param location string = resourceGroup().location
 param tags object = {}
 
-resource hub 'Microsoft.MachineLearningServices/workspaces@2024-01-01-preview' = {
+resource hub 'Microsoft.MachineLearningServices/workspaces@2024-10-01' = {
   name: name
   location: location
   tags: tags
@@ -74,7 +74,7 @@ resource hub 'Microsoft.MachineLearningServices/workspaces@2024-01-01-preview' =
       isSharedToAll: true
       target: openAi.properties.endpoints['OpenAI Language Model Instance API']
       metadata: {
-        ApiVersion: '2023-07-01-preview'
+        ApiVersion: '2024-10-21'
         ApiType: 'azure'
         ResourceId: openAi.id
       }
@@ -99,11 +99,11 @@ resource hub 'Microsoft.MachineLearningServices/workspaces@2024-01-01-preview' =
     }
 }
 
-resource openAi 'Microsoft.CognitiveServices/accounts@2023-05-01' existing = {
+resource openAi 'Microsoft.CognitiveServices/accounts@2024-10-01' existing = {
   name: openAiName
 }
 
-resource search 'Microsoft.Search/searchServices@2021-04-01-preview' existing =
+resource search 'Microsoft.Search/searchServices@2025-05-01' existing =
   if (!empty(aiSearchName)) {
     name: aiSearchName
   }
