@@ -70,7 +70,7 @@ resource hub 'Microsoft.MachineLearningServices/workspaces@2024-10-01' = {
     name: openAiConnectionName
     properties: {
       category: 'AzureOpenAI'
-      authType: 'AAD'
+      authType: 'ApiKey'
       isSharedToAll: true
       target: openAi.properties.endpoints['OpenAI Language Model Instance API']
       metadata: {
@@ -78,7 +78,9 @@ resource hub 'Microsoft.MachineLearningServices/workspaces@2024-10-01' = {
         ApiType: 'azure'
         ResourceId: openAi.id
       }
-      
+      credentials: {
+        key: openAi.listKeys().key1
+      }
     }
   }
 
@@ -87,9 +89,12 @@ resource hub 'Microsoft.MachineLearningServices/workspaces@2024-10-01' = {
       name: aiSearchConnectionName
       properties: {
         category: 'CognitiveSearch'
-        authType: 'AAD'
+        authType: 'ApiKey'
         isSharedToAll: true
         target: 'https://${search.name}.search.windows.net/'
+        credentials: {
+          key: !empty(aiSearchName) ? search.listAdminKeys().primaryKey : ''
+        }
       }
     }
 }

@@ -15,6 +15,12 @@ This starter template includes:
 - Resource Group
 - [Add your resources here]
 
+The optional reusable classic AI hub modules currently use API-key connections to Azure OpenAI and AI Search.
+These are compatibility defaults, not a production security baseline. Before using them in a scenario, replace
+the connections with Microsoft Entra authentication, enable role-based access on the services, and grant the
+specific calling identities the least-privilege data-plane roles they need. Disable key authentication only after
+all consumers are migrated and tested. The basic `infra/main.bicep` does not deploy these optional modules.
+
 **Estimated Cost:** $X-Y per day  
 <!-- CONTRIBUTOR: Use Azure Pricing Calculator and provide realistic estimates -->
 
