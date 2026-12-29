@@ -9,8 +9,6 @@ param environmentName string
 @description('Primary location for all resources')
 param location string
 
-var abbrs = loadJsonContent('./abbreviations.json')
-
 // Tags that should be applied to all resources.
 // 
 // Note that 'azd-service-name' tags should be applied separately to service host resources.
@@ -20,8 +18,6 @@ var tags = {
   'azd-env-name': environmentName
   SecurityControl: 'Ignore'  // Required for MTT managed subscriptions
 }
-var resourceToken = toLower(uniqueString(subscription().id, environmentName, location))
-
 // This deploys the Resource Group
 resource rg 'Microsoft.Resources/resourceGroups@2022-09-01' = {
   name: 'rg-${environmentName}'
